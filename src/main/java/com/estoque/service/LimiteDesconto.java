@@ -9,7 +9,7 @@ import java.util.Optional;
 
 /**
  * Desconto máximo (% do subtotal bruto, somando itens e venda) que cada perfil aplica sozinho.
- * ADMIN não tem limite; perfil sem limite configurado não dá desconto (falha fechada).
+ * ADMIN e GERENTE não têm limite; perfil sem limite configurado não dá desconto (falha fechada).
  * Valores em {@code app.pdv.limite-desconto-percentual} (decisão do cliente, escopo seção 10).
  */
 @Component
@@ -32,7 +32,7 @@ public class LimiteDesconto {
     /** Vazio = sem limite (ADMIN). */
     public Optional<BigDecimal> de(Perfil perfil) {
         return switch (perfil) {
-            case ADMIN -> Optional.empty();
+            case ADMIN, GERENTE -> Optional.empty();
             case CAIXA -> Optional.of(caixa);
             case VENDAS -> Optional.of(vendas);
             case ESTOQUE -> Optional.of(BigDecimal.ZERO);

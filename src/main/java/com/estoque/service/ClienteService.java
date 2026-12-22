@@ -9,7 +9,6 @@ import com.estoque.exception.NotFoundException;
 import com.estoque.model.AcaoAuditada;
 import com.estoque.model.Cliente;
 import com.estoque.model.Documento;
-import com.estoque.model.Perfil;
 import com.estoque.repository.ClienteRepository;
 import com.estoque.security.UsuarioLogado;
 import com.estoque.util.Like;
@@ -158,7 +157,7 @@ public class ClienteService {
     }
 
     private static boolean admin() {
-        return UsuarioLogado.possui(Perfil.ADMIN);
+        return UsuarioLogado.gestor();
     }
 
     private Cliente obter(Long id) {

@@ -21,6 +21,8 @@ import org.springframework.security.web.authentication.www.BasicAuthenticationFi
  * a primeira que casar com a requisição vence, por isso as mais específicas vêm antes.
  *
  * ADMIN   -> tudo
+ * GERENTE -> tudo, menos o console H2; em usuários só gerencia perfis abaixo dele (ESTOQUE, VENDAS, CAIXA),
+ *            regra conferida no UsuarioService (a rota é a mesma do ADMIN)
  * ESTOQUE -> produtos, movimentações, finalização de OS, relatórios de valor e Curva ABC
  * VENDAS  -> consulta de produtos, ciclo das OS (inclusive finalização), relatório de baixo estoque,
  *            PDV (vender, o próprio caixa, consultar todos os caixas)
@@ -60,31 +62,31 @@ public class SecurityConfig {
                 .requestMatchers("/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**").permitAll()
                 .requestMatchers("/h2-console/**").hasRole("ADMIN")
                 // usuários
-                .requestMatchers("/api/usuarios/**").hasRole("ADMIN")
-                .requestMatchers("/api/auditoria/**").hasRole("ADMIN")
+                .requestMatchers("/api/usuarios/**").hasAnyRole("ADMIN", "GERENTE")
+                .requestMatchers("/api/auditoria/**").hasAnyRole("ADMIN", "GERENTE")
                 // PDV: caixa e vendas (ESTOQUE fica de fora)
-                .requestMatchers("/api/caixas/**").hasAnyRole("ADMIN", "VENDAS", "CAIXA")
+                .requestMatchers("/api/caixas/**").hasAnyRole("ADMIN", "GERENTE", "VENDAS", "CAIXA")
                 .requestMatchers(HttpMethod.POST, "/api/vendas/*/cancelar", "/api/vendas/*/devolucoes")
-                    .hasRole("ADMIN")
-                .requestMatchers("/api/vendas/**").hasAnyRole("ADMIN", "VENDAS", "CAIXA")
+                    .hasAnyRole("ADMIN", "GERENTE")
+                .requestMatchers("/api/vendas/**").hasAnyRole("ADMIN", "GERENTE", "VENDAS", "CAIXA")
                 // clientes (LGPD: ESTOQUE fica de fora; o balcão busca e cadastra, mas não altera nem inativa)
-                .requestMatchers(HttpMethod.GET, "/api/clientes/**").hasAnyRole("ADMIN", "VENDAS", "CAIXA")
-                .requestMatchers(HttpMethod.POST, "/api/clientes").hasAnyRole("ADMIN", "VENDAS", "CAIXA")
-                .requestMatchers(HttpMethod.PUT, "/api/clientes/*").hasAnyRole("ADMIN", "VENDAS")
-                .requestMatchers("/api/clientes/**").hasRole("ADMIN")
+                .requestMatchers(HttpMethod.GET, "/api/clientes/**").hasAnyRole("ADMIN", "GERENTE", "VENDAS", "CAIXA")
+                .requestMatchers(HttpMethod.POST, "/api/clientes").hasAnyRole("ADMIN", "GERENTE", "VENDAS", "CAIXA")
+                .requestMatchers(HttpMethod.PUT, "/api/clientes/*").hasAnyRole("ADMIN", "GERENTE", "VENDAS")
+                .requestMatchers("/api/clientes/**").hasAnyRole("ADMIN", "GERENTE")
                 // relatórios de vendas e caixa: o CAIXA recebe só os próprios dados (RelatorioVendasService)
-                .requestMatchers(HttpMethod.GET, "/api/relatorios/vendas/**").hasAnyRole("ADMIN", "VENDAS", "CAIXA")
+                .requestMatchers(HttpMethod.GET, "/api/relatorios/vendas/**").hasAnyRole("ADMIN", "GERENTE", "VENDAS", "CAIXA")
                 .requestMatchers(HttpMethod.GET, "/api/relatorios/baixo-estoque")
-                    .hasAnyRole("ADMIN", "ESTOQUE", "VENDAS")
-                .requestMatchers("/api/relatorios/**").hasAnyRole("ADMIN", "ESTOQUE")
+                    .hasAnyRole("ADMIN", "GERENTE", "ESTOQUE", "VENDAS")
+                .requestMatchers("/api/relatorios/**").hasAnyRole("ADMIN", "GERENTE", "ESTOQUE")
                 // produtos e movimentações
-                .requestMatchers(HttpMethod.GET, "/api/produtos/**").hasAnyRole("ADMIN", "ESTOQUE", "VENDAS", "CAIXA")
-                .requestMatchers("/api/produtos/**").hasAnyRole("ADMIN", "ESTOQUE")
+                .requestMatchers(HttpMethod.GET, "/api/produtos/**").hasAnyRole("ADMIN", "GERENTE", "ESTOQUE", "VENDAS", "CAIXA")
+                .requestMatchers("/api/produtos/**").hasAnyRole("ADMIN", "GERENTE", "ESTOQUE")
                 // ordens de serviço
-                .requestMatchers(HttpMethod.GET, "/api/ordens-servico/**").hasAnyRole("ADMIN", "ESTOQUE", "VENDAS")
+                .requestMatchers(HttpMethod.GET, "/api/ordens-servico/**").hasAnyRole("ADMIN", "GERENTE", "ESTOQUE", "VENDAS")
                 .requestMatchers(HttpMethod.PATCH, "/api/ordens-servico/*/finalizar")
-                    .hasAnyRole("ADMIN", "ESTOQUE", "VENDAS")
-                .requestMatchers("/api/ordens-servico/**").hasAnyRole("ADMIN", "VENDAS")
+                    .hasAnyRole("ADMIN", "GERENTE", "ESTOQUE", "VENDAS")
+                .requestMatchers("/api/ordens-servico/**").hasAnyRole("ADMIN", "GERENTE", "VENDAS")
                 .anyRequest().authenticated());
         return http.build();
     }

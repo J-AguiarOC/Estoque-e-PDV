@@ -23,6 +23,7 @@ import java.util.TreeSet;
 import static com.estoque.model.Perfil.ADMIN;
 import static com.estoque.model.Perfil.CAIXA;
 import static com.estoque.model.Perfil.ESTOQUE;
+import static com.estoque.model.Perfil.GERENTE;
 import static com.estoque.model.Perfil.VENDAS;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.httpBasic;
@@ -38,11 +39,11 @@ class MatrizPermissoesIntegrationTest extends IntegrationTestBase {
 
     private static final String SENHA = "Matriz2026x";
     private static final Set<Perfil> TODOS = EnumSet.allOf(Perfil.class);
-    private static final Set<Perfil> PDV = EnumSet.of(ADMIN, VENDAS, CAIXA);
-    private static final Set<Perfil> SO_ADMIN = EnumSet.of(ADMIN);
-    private static final Set<Perfil> ESTOQUISTAS = EnumSet.of(ADMIN, ESTOQUE);
-    private static final Set<Perfil> OFICINA = EnumSet.of(ADMIN, VENDAS);
-    private static final Set<Perfil> VEEM_OS = EnumSet.of(ADMIN, ESTOQUE, VENDAS);
+    private static final Set<Perfil> PDV = EnumSet.of(ADMIN, GERENTE, VENDAS, CAIXA);
+    private static final Set<Perfil> SO_ADMIN = EnumSet.of(ADMIN, GERENTE); // gestão: ADMIN e GERENTE (o alcance sobre usuários é do serviço)
+    private static final Set<Perfil> ESTOQUISTAS = EnumSet.of(ADMIN, GERENTE, ESTOQUE);
+    private static final Set<Perfil> OFICINA = EnumSet.of(ADMIN, GERENTE, VENDAS);
+    private static final Set<Perfil> VEEM_OS = EnumSet.of(ADMIN, GERENTE, ESTOQUE, VENDAS);
 
     @Autowired UsuarioRepository usuarios;
     @Autowired PasswordEncoder encoder;
@@ -58,7 +59,7 @@ class MatrizPermissoesIntegrationTest extends IntegrationTestBase {
 
     private static final List<Rota> ROTAS = List.of(
             new Rota("GET", "/api/me", TODOS),
-            // usuários e auditoria: só o ADMIN
+            // usuários e auditoria: ADMIN e GERENTE
             new Rota("POST", "/api/usuarios", SO_ADMIN),
             new Rota("GET", "/api/usuarios", SO_ADMIN),
             new Rota("PUT", "/api/usuarios/999999", SO_ADMIN),
@@ -74,7 +75,7 @@ class MatrizPermissoesIntegrationTest extends IntegrationTestBase {
             new Rota("GET", "/api/caixas/999999", PDV),
             new Rota("GET", "/api/caixas/999999/comprovante", PDV),
             new Rota("GET", "/api/caixas", PDV),
-            // vendas: cancelar e devolver só o ADMIN
+            // vendas: cancelar e devolver só ADMIN e GERENTE
             new Rota("POST", "/api/vendas", PDV),
             new Rota("GET", "/api/vendas", PDV),
             new Rota("GET", "/api/vendas/999999", PDV),
@@ -131,10 +132,11 @@ class MatrizPermissoesIntegrationTest extends IntegrationTestBase {
 
     private Map<Perfil, RequestPostProcessor> usuariosPorPerfil() {
         String hash = encoder.encode(SENHA);
+        usuarios.save(new Usuario("m_gerente", "Gerente", hash, GERENTE));
         usuarios.save(new Usuario("m_estoque", "Estoque", hash, ESTOQUE));
         usuarios.save(new Usuario("m_vendas", "Vendas", hash, VENDAS));
         usuarios.save(new Usuario("m_caixa", "Caixa", hash, CAIXA));
-        return Map.of(ADMIN, httpBasic("admin", "admin123"), ESTOQUE, httpBasic("m_estoque", SENHA),
+        return Map.of(ADMIN, httpBasic("admin", "admin123"), GERENTE, httpBasic("m_gerente", SENHA), ESTOQUE, httpBasic("m_estoque", SENHA),
                 VENDAS, httpBasic("m_vendas", SENHA), CAIXA, httpBasic("m_caixa", SENHA));
     }
 

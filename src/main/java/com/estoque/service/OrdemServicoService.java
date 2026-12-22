@@ -14,7 +14,6 @@ import com.estoque.model.ItemOrdemServico;
 import com.estoque.model.OrdemServico;
 import com.estoque.model.OrdemServico.NovoItem;
 import com.estoque.model.OrigemMovimentacao;
-import com.estoque.model.Perfil;
 import com.estoque.model.Produto;
 import com.estoque.model.StatusOrdemServico;
 import com.estoque.model.TipoMovimentacao;
@@ -249,7 +248,7 @@ public class OrdemServicoService {
             if (!p.isAtivo()) {
                 throw new BusinessException("Produto %s está inativo".formatted(p.getSku()));
             }
-            if (r.precoUnitario() != null && !UsuarioLogado.possui(Perfil.ADMIN)) {
+            if (r.precoUnitario() != null && !UsuarioLogado.gestor()) {
                 BigDecimal preco = Dinheiro.de(r.precoUnitario());
                 BigDecimal atual = precosAtuais.get(p.getId());
                 boolean manual = preco.compareTo(p.getPrecoVenda()) != 0

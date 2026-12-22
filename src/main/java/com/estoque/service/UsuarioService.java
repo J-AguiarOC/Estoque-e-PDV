@@ -43,6 +43,7 @@ public class UsuarioService {
         if (usuarios.existsByLogin(login)) {
             throw new ConflictException("Já existe um usuário com o login " + login);
         }
+        exigirAlcance(req.perfil());
         exigirSenhaForte(req.senha(), login);
         Usuario u = usuarios.save(new Usuario(login, req.nome().trim(), encoder.encode(req.senha()), req.perfil()));
         auditoria.registrar(AcaoAuditada.CRIACAO_USUARIO, ENTIDADE, u.getId(), "perfil", null, u.getPerfil(),
@@ -60,6 +61,8 @@ public class UsuarioService {
         Usuario u = obter(id);
         String nome = req.nome().trim();
         Perfil perfil = req.perfil();
+        exigirAlcance(u.getPerfil());
+        exigirAlcance(perfil);
         boolean saiDeAdmin = u.getPerfil() == Perfil.ADMIN && perfil != Perfil.ADMIN;
         if (saiDeAdmin && ehOProprio(u)) {
             throw new BusinessException("Você não pode tirar o perfil ADMIN de si mesmo");
@@ -96,6 +99,7 @@ public class UsuarioService {
     public UsuarioResponse definirAtivo(Long id, boolean ativo) {
         List<Usuario> adminsAtivos = usuarios.travarAtivos(Perfil.ADMIN);
         Usuario u = obter(id);
+        exigirAlcance(u.getPerfil());
         if (ativo == u.isAtivo()) {
             return UsuarioResponse.from(u);
         }
@@ -114,10 +118,24 @@ public class UsuarioService {
     @Transactional
     public void redefinirSenha(Long id, String senha) {
         Usuario u = obter(id);
+        exigirAlcance(u.getPerfil());
         exigirSenhaForte(senha, u.getLogin());
         u.definirSenhaHash(encoder.encode(senha));
         auditoria.registrar(AcaoAuditada.REDEFINICAO_SENHA, ENTIDADE, id, "senha", null, null,
                 "Login " + u.getLogin());
+    }
+
+    /**
+     * O ADMIN gerencia qualquer perfil. Quem não é ADMIN (o GERENTE) gerencia APENAS usuários de perfil abaixo
+     * do dele (ESTOQUE, VENDAS e CAIXA): nunca um ADMIN, nunca outro GERENTE, e não cria nem promove ninguém a eles.
+     * Vale para o perfil atual do alvo e para o perfil pedido. Falha fechada: qualquer outro perfil é recusado.
+     */
+    private static void exigirAlcance(Perfil perfil) {
+        if (UsuarioLogado.possui(Perfil.ADMIN) || perfil.abaixoDoGerente()) {
+            return;
+        }
+        throw new BusinessException("O GERENTE só gerencia usuários de perfil abaixo dele (ESTOQUE, VENDAS e CAIXA); "
+                + "usuários " + perfil + " só o ADMIN gerencia");
     }
 
     private static boolean ehOProprio(Usuario u) {

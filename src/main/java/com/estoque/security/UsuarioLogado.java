@@ -30,6 +30,11 @@ public final class UsuarioLogado {
         return auth != null && auth.getAuthorities().stream().anyMatch(a -> role.equals(a.getAuthority()));
     }
 
+    /** ADMIN ou GERENTE: poderes de gestão da operação. */
+    public static boolean gestor() {
+        return possui(Perfil.ADMIN) || possui(Perfil.GERENTE);
+    }
+
     private static Authentication autenticacao() {
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
         return auth == null || !auth.isAuthenticated() ? null : auth;

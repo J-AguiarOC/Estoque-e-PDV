@@ -14,7 +14,7 @@ import java.util.stream.Collectors;
  */
 public final class VisibilidadeCusto {
 
-    public static final Set<Perfil> PERFIS_QUE_VEEM_CUSTO = Set.of(Perfil.ADMIN, Perfil.ESTOQUE);
+    public static final Set<Perfil> PERFIS_QUE_VEEM_CUSTO = Set.of(Perfil.ADMIN, Perfil.GERENTE, Perfil.ESTOQUE);
 
     private static final Set<String> AUTHORITIES = PERFIS_QUE_VEEM_CUSTO.stream()
             .map(p -> "ROLE_" + p.name())

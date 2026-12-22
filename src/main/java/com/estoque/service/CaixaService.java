@@ -142,7 +142,7 @@ public class CaixaService {
     }
 
     private boolean podeOperar(Caixa caixa) {
-        return ehDono(caixa) || UsuarioLogado.possui(Perfil.ADMIN);
+        return ehDono(caixa) || UsuarioLogado.gestor();
     }
 
     private boolean podeConsultar(Caixa caixa) {
@@ -154,7 +154,7 @@ public class CaixaService {
     }
 
     private static boolean veTodos() {
-        return UsuarioLogado.possui(Perfil.ADMIN) || UsuarioLogado.possui(Perfil.VENDAS);
+        return UsuarioLogado.gestor() || UsuarioLogado.possui(Perfil.VENDAS);
     }
 
     /** Grava antes de montar a resposta, para os movimentos e conferências novos saírem com id. */

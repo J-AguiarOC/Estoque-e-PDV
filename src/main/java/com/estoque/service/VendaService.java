@@ -167,7 +167,7 @@ public class VendaService {
     public VendaResponse buscar(Long id) {
         Venda venda = vendas.findDetalheById(id)
                 .filter(v -> v.getOperador().getLogin().equals(UsuarioLogado.login())
-                        || UsuarioLogado.possui(Perfil.ADMIN) || UsuarioLogado.possui(Perfil.VENDAS))
+                        || UsuarioLogado.gestor() || UsuarioLogado.possui(Perfil.VENDAS))
                 .orElseThrow(() -> new NotFoundException("Venda %d não encontrada".formatted(id)));
         return VendaResponse.from(venda);
     }
@@ -184,7 +184,7 @@ public class VendaService {
     @Transactional(readOnly = true)
     public Page<VendaResumo> listar(Filtro f, Pageable pageable) {
         Periodos.Intervalo periodo = Periodos.doFiltro(f.de(), f.ate());
-        boolean veTodas = UsuarioLogado.possui(Perfil.ADMIN) || UsuarioLogado.possui(Perfil.VENDAS);
+        boolean veTodas = UsuarioLogado.gestor() || UsuarioLogado.possui(Perfil.VENDAS);
         String operador = veTodas ? vazioParaNulo(f.operador()) : UsuarioLogado.login();
         return vendas.buscar(periodo.inicio(), periodo.fim(), f.status(), f.numero(), f.caixaId(), operador, f.clienteId(), pageable)
                 .map(VendaResumo::from);
@@ -248,7 +248,7 @@ public class VendaService {
             Produto p = porId.get(i.produtoId());
             boolean precoManual = i.precoUnitario() != null
                     && Dinheiro.de(i.precoUnitario()).compareTo(p.getPrecoVenda()) != 0;
-            if (precoManual && perfil != Perfil.ADMIN) {
+            if (precoManual && !perfil.temPoderDeGestao()) {
                 throw new BusinessException("Só o ADMIN altera o preço de venda (produto %s)".formatted(p.getSku()));
             }
             itens.add(new Venda.NovoItem(p, i.quantidade(), i.precoUnitario(), i.desconto()));

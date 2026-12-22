@@ -354,7 +354,7 @@ public class RelatorioVendasService {
         if (Periodos.longoDemais(de, ate)) {
             throw new CampoInvalidoException("de", Periodos.mensagemLongoDemais());
         }
-        boolean veTodos = UsuarioLogado.possui(Perfil.ADMIN) || UsuarioLogado.possui(Perfil.VENDAS);
+        boolean veTodos = UsuarioLogado.gestor() || UsuarioLogado.possui(Perfil.VENDAS);
         String operador = veTodos
                 ? (f.operador() == null || f.operador().isBlank() ? null : f.operador().trim())
                 : UsuarioLogado.login();
