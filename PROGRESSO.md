@@ -557,5 +557,11 @@ Fechar tudo o que estava aberto na auditoria, pôr o cliente na venda e preparar
 - Importar: tela Produtos → Importar planilha, ou `POST /api/produtos/importacao`. Teste: `CatalogoFerragemIntegrationTest`.
 - Verificado: `mvn test` 417, 0 falhas; importação real em dev (329 em 2,5 s, 0 erros) e venda de 10 unidades pelo código de barras com baixa do estoque.
 
+### Preparação para portfólio público (2026-12-22)
+- Plano em duas fases (P0 apresentação do repositório; P1 qualidade; P2 lacunas de produto). Decisões: licença **proprietária** (código só para consulta); nota fiscal **pendente** da pesquisa do estado e do regime do cliente.
+- Feito (P0): `LICENSE`, CI em `.github/workflows/ci.yml` (mvn test, PostgreSQL, frontend, scripts), `.github/dependabot.yml`, selo e aviso de licença no README, GERENTE na documentação (README, manual, relatório de implantação), contagem de testes atualizada.
+- Verificado: sem segredos no histórico do Git; os dois `.docx` são modelos sem dado de cliente; `scripts/teste-scripts.sh` sem falhas.
+- Falta: ver o CI verde no GitHub (primeira execução só acontece após o push), prints no README, Playwright (pedir aprovação da dependência), HEALTHCHECK, dados da loja no cupom, pacote LGPD.
+
 ## Próximo passo
 A etapa 8B e o fechamento da importação, CX e PCT já estão na `main`. Falta, com o cliente: decisões do relatório de implantação (seção 3), "Teste com operador" de `docs/demo-pdv.html`, impressora e leitor reais, instalação no servidor da loja e assinatura do checklist.

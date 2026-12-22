@@ -1,6 +1,6 @@
 # Manual do operador
 
-Passo a passo para usar o sistema no balcão: entrar, abrir o caixa, vender, dar desconto, identificar o cliente, fechar o caixa e cuidar das ordens de serviço. As partes marcadas **(ADMIN)** só aparecem para o administrador.
+Passo a passo para usar o sistema no balcão: entrar, abrir o caixa, vender, dar desconto, identificar o cliente, fechar o caixa e cuidar das ordens de serviço. As partes marcadas **(ADMIN)** só aparecem para o administrador; o perfil **GERENTE** também as vê, e a única diferença dele é em Usuários: ele gerencia apenas os perfis ESTOQUE, VENDAS e CAIXA.
 
 O sistema abre no navegador (Chrome ou Edge), no endereço que o responsável pela instalação passar (ex.: `https://pdv.minhaloja.com.br`).
 

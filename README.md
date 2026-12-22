@@ -1,5 +1,9 @@
 # Estoque & Ordens de Serviço
 
+[![CI](https://github.com/J-AguiarOC/estoque-os2/actions/workflows/ci.yml/badge.svg)](https://github.com/J-AguiarOC/estoque-os2/actions/workflows/ci.yml)
+
+> Licença proprietária: código publicado para consulta e avaliação (portfólio). Uso, cópia ou revenda dependem de autorização do autor, ver [LICENSE](LICENSE).
+
 Gestão de estoque, ordens de serviço e PDV: API REST e interface web. Spring Boot 3.5 · Java 25 · Spring Data JPA · Flyway · PostgreSQL (H2 em dev) · JUnit 5 · React + TypeScript + Vite · Caddy · Docker.
 
 ## Como rodar
@@ -24,7 +28,7 @@ npm run dev     # http://localhost:5173 (o Vite repassa /api ao Spring na 8080)
 ```
 Testes da interface: `npm test` · checagem de tipos e build de produção: `npm run build` (gera `frontend/dist`).
 
-**Dados de demonstração** (só dev/homologação): com o backend no ar, `bash scripts/dados-demo.sh` cria 6 produtos (5 com código de barras) e o operador `caixa1`. O roteiro de demonstração, com as etiquetas para o leitor, está em `docs/demo-pdv.html`.
+**Dados de demonstração** (só dev/homologação): com o backend no ar, `bash scripts/dados-demo.sh` cria 6 produtos (5 com código de barras) e o operador `caixa1`. Para uma carga maior, `dados/catalogo-ferragem.csv` traz 329 produtos de uma loja de ferragens (fixadores, ferramentas, EPI, elétrica, hidráulica, tintas), com preços e estoques de exemplo: importe pela tela Produtos → Importar planilha. O roteiro de demonstração, com as etiquetas para o leitor, está em `docs/demo-pdv.html`.
 
 | O quê | URL (dev; no Docker, `https://SEU-DOMINIO/...`) |
 |---|---|
@@ -43,14 +47,15 @@ Proteção contra CSRF: toda escrita (fora GET, HEAD e OPTIONS) vinda de outro s
 
 | Perfil | Permissões |
 |---|---|
-| ADMIN | Tudo: usuários, auditoria, cancelar e devolver venda, preço manual, desconto acima do limite, inativar cliente, ver o CPF/CNPJ inteiro |
+| ADMIN | Tudo: usuários (inclusive Gerentes), auditoria, cancelar e devolver venda, preço manual, desconto acima do limite, inativar cliente, ver o CPF/CNPJ inteiro |
+| GERENTE | Os poderes do ADMIN na operação (cancelar e devolver venda, preço manual, desconto sem limite, custo, auditoria, caixas alheios, CPF/CNPJ inteiro); em usuários, gerencia **apenas** ESTOQUE, VENDAS e CAIXA. Não gerencia ADMIN nem outro GERENTE e não promove ninguém a esses perfis. Sem o console H2 |
 | ESTOQUE | Produtos (cadastro, custo, movimentações), consultar e finalizar OS, relatórios de estoque (baixo estoque, valor, Curva ABC). Não vê clientes nem vendas |
 | VENDAS | Consulta de produtos (sem custo); OS: abrir, editar, mudar status e finalizar; clientes: cadastrar, alterar e buscar; PDV: vender, o próprio caixa e consulta de todos os caixas e vendas; relatórios de vendas de todos e baixo estoque |
 | CAIXA | Operador do PDV: consulta de produtos (sem custo), vender, o próprio caixa e as próprias vendas, cadastrar e buscar cliente; relatórios de vendas só com os próprios dados. Não acessa OS, cadastro de produtos, usuários, auditoria nem relatórios de estoque |
 
 Clientes (LGPD): para VENDAS e CAIXA o CPF/CNPJ chega mascarado (`***982247**`), a busca exige ao menos 3 caracteres e acha pelo nome ou pelo documento inteiro, no máximo 50 por página; só o ADMIN lista todos e busca pelo começo do documento.
 
-Gerenciar usuários (somente ADMIN): `POST /api/usuarios`, `GET /api/usuarios`, `PUT /api/usuarios/{id}` (nome e perfil), `PATCH /api/usuarios/{id}/status`, `PUT /api/usuarios/{id}/senha`. O ADMIN não se desativa nem se rebaixa, e sempre sobra um ADMIN ativo.
+Gerenciar usuários (ADMIN; o GERENTE só age sobre perfis abaixo dele): `POST /api/usuarios`, `GET /api/usuarios`, `PUT /api/usuarios/{id}` (nome e perfil), `PATCH /api/usuarios/{id}/status`, `PUT /api/usuarios/{id}/senha`. O ADMIN não se desativa nem se rebaixa, e sempre sobra um ADMIN ativo.
 
 Nos exemplos com `curl`, use `-u USUARIO` (o curl pede a senha). Em produção, a URL é `https://SEU-DOMINIO`.
 
@@ -139,4 +144,4 @@ curl -u admin -X POST localhost:8080/api/vendas -H 'Content-Type: application/js
 
 ## Fora do escopo e próximos passos
 
-Fora do escopo desta versão: nota fiscal (NFC-e/SAT) e TEF (o cartão é registrado como forma de pagamento, a maquininha é separada); o cupom é não fiscal. Sugestões para depois: custo médio ponderado nas entradas, integração contínua (CI) rodando `mvn test`, `npm test` e `scripts/testes-postgres.sh` a cada envio, e a definição com o cliente dos limites de desconto por perfil (hoje 10%).
+Fora do escopo desta versão: nota fiscal (NFC-e/SAT) e TEF (o cartão é registrado como forma de pagamento, a maquininha é separada); o cupom é não fiscal. Sugestões para depois: custo médio ponderado nas entradas e a definição com o cliente dos limites de desconto por perfil (hoje 10%).

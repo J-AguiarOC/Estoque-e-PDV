@@ -7,7 +7,7 @@ Este relatório reúne o que é preciso decidir, preparar e fazer para pôr o si
 ## 1. Situação do sistema
 
 - Todas as funções combinadas no escopo do PDV estão prontas: venda de balcão com leitor, descontos, pagamento misto, caixa com sangria, suprimento e fechamento conferido, cancelamento e devolução, cadastro de clientes, perfil CAIXA, relatórios com exportação para Excel e comprovante em impressora térmica. Ordens de serviço, cadastro de usuários, trilha de auditoria e importação de produtos por planilha também funcionam pela tela.
-- Os 7 cenários de aceite do escopo passam em teste automático, que roda a cada versão junto com os demais (404 testes no servidor e 228 na interface, sem falhas). A mesma bateria roda também num PostgreSQL igual ao da produção.
+- Os 7 cenários de aceite do escopo passam em teste automático, que roda a cada versão junto com os demais (417 testes no servidor e 230 na interface, sem falhas). A mesma bateria roda também num PostgreSQL igual ao da produção.
 - Uma auditoria de código e segurança levantou 65 pontos ao longo do projeto. Todos foram resolvidos; os detalhes, com a prova de cada um, estão em `AUDITORIA.md`.
 - Falta a homologação na loja: testar com os equipamentos e os operadores reais e assinar o checklist.
 
@@ -78,7 +78,8 @@ Um usuário por pessoa, nunca compartilhado: a auditoria registra quem fez cada 
 
 | Perfil | Para quem | Pode | Não pode |
 |---|---|---|---|
-| **ADMIN** | dono ou gerente (1 ou 2 pessoas) | tudo: usuários, auditoria, cancelar e devolver venda, mudar preço, desconto acima do limite, ver CPF/CNPJ inteiro | — |
+| **ADMIN** | o dono da loja | tudo: usuários (inclusive Gerentes), auditoria, cancelar e devolver venda, mudar preço, desconto acima do limite, ver CPF/CNPJ inteiro | — |
+| **GERENTE** | braço direito do dono | tudo o que o ADMIN faz na operação (cancelar e devolver venda, mudar preço, desconto sem limite, auditoria, ver custo e CPF/CNPJ inteiro); em usuários, cria, altera, desativa e troca a senha **apenas** de ESTOQUE, VENDAS e CAIXA | gerenciar ADMIN e outros GERENTEs, promover alguém a ADMIN ou GERENTE |
 | **VENDAS** | vendedor ou atendente que também abre OS | vender, o próprio caixa, ver todos os caixas e vendas, ordens de serviço, cadastrar e alterar clientes, relatórios de vendas | cancelar venda, mudar preço, ver custo, usuários |
 | **CAIXA** | operador de caixa | vender, o próprio caixa e as próprias vendas, cadastrar cliente, relatórios só dos próprios números | cancelar venda, mudar preço, ver custo, ordens de serviço, cadastro de produtos |
 | **ESTOQUE** | quem recebe mercadoria e cuida do cadastro | produtos, preço de custo, entradas e saídas de estoque, consultar e finalizar OS, relatórios de estoque | vender, ver clientes e vendas |
