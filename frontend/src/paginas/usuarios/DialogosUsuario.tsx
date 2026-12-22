@@ -5,13 +5,16 @@ import { Campo, errosDaApi } from '../../componentes/Campo';
 import { Dialogo } from '../../componentes/Dialogo';
 import { MensagemErro } from '../../componentes/MensagemErro';
 import { useEnvio } from '../../hooks/useEnvio';
-import { erroSenha, PERFIS, validarEdicao, validarNovoUsuario } from './formUsuario';
+import { useUsuario } from '../../auth/AuthContext';
+import { erroSenha, PERFIS, perfisGerenciaveis, validarEdicao, validarNovoUsuario } from './formUsuario';
 
 function EscolherPerfil({ valor, aoMudar, travado }: { valor: Perfil; aoMudar: (p: Perfil) => void; travado?: boolean }) {
+  const { perfil: logado } = useUsuario();
+  const permitidos = perfisGerenciaveis(logado);
   return (
     <fieldset className="pilha" disabled={travado}>
       <legend>Perfil</legend>
-      {PERFIS.map((p) => (
+      {PERFIS.filter((p) => permitidos.includes(p.perfil)).map((p) => (
         <label key={p.perfil} className="opcao">
           <input type="radio" name="perfil" checked={valor === p.perfil} onChange={() => aoMudar(p.perfil)} />
           <span>

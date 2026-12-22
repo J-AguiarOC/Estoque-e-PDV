@@ -547,5 +547,10 @@ Fechar tudo o que estava aberto na auditoria, pôr o cliente na venda e preparar
 - **Docker e navegador** (projeto `estoque-teste`, apagado no fim): importação pela tela, venda de 3 CX e estoque conferido. No console, só os 404 de `/api/caixas/atual`.
 - Revisão desta branch: só a do próprio autor.
 
+### Perfil GERENTE (2026-12-22)
+- Pedido: braço direito do dono com os poderes do ADMIN, sem mexer em ADMIN. Decisão do usuário: o GERENTE gerencia **apenas** perfis abaixo dele (ESTOQUE, VENDAS, CAIXA); não promove ADMIN nem GERENTE e não gerencia outros GERENTEs; só o ADMIN gerencia GERENTEs. "Deletar" = desativar (não existe exclusão de usuário).
+- Backend: migração **V18**, `Perfil.temPoderDeGestao/abaixoDoGerente`, `UsuarioLogado.gestor`, `UsuarioService.exigirAlcance`, rotas no `SecurityConfig` (`/h2-console` segue só ADMIN). Frontend: perfil, menu, ações e tela de usuários (GERENTE só vê e age nos perfis abaixo dele).
+- Testes: `mvn test` 414, 0 falhas, 1 pulado; `npm test` 230; `npm run build` ok. Não rodado no PostgreSQL (`scripts/testes-postgres.sh`).
+
 ## Próximo passo
 A etapa 8B e o fechamento da importação, CX e PCT já estão na `main`. Falta, com o cliente: decisões do relatório de implantação (seção 3), "Teste com operador" de `docs/demo-pdv.html`, impressora e leitor reais, instalação no servidor da loja e assinatura do checklist.

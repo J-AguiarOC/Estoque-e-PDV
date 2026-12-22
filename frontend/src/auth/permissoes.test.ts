@@ -8,11 +8,12 @@ const telasDe = (perfil: Perfil): Tela[] =>
   ).filter((t) => podeAcessar(perfil, t));
 
 const quemPode = (acao: Acao): Perfil[] =>
-  (['ADMIN', 'ESTOQUE', 'VENDAS', 'CAIXA'] as const).filter((p) => pode(p, acao));
+  (['ADMIN', 'GERENTE', 'ESTOQUE', 'VENDAS', 'CAIXA'] as const).filter((p) => pode(p, acao));
 
 describe('telas por perfil', () => {
-  it('ADMIN vê tudo', () => {
+  it('ADMIN e GERENTE veem tudo', () => {
     expect(telasDe('ADMIN')).toHaveLength(9);
+    expect(telasDe('GERENTE')).toHaveLength(9);
   });
 
   it('CAIXA fica no balcão: venda, caixa, as próprias vendas, clientes e os próprios relatórios', () => {
@@ -32,40 +33,40 @@ describe('telas por perfil', () => {
     expect(telaInicial('VENDAS')).toBe('venda');
     expect(telaInicial('ADMIN')).toBe('venda');
     expect(telaInicial('ESTOQUE')).toBe('produtos');
-    for (const perfil of ['ADMIN', 'ESTOQUE', 'VENDAS', 'CAIXA'] as const) {
+    for (const perfil of ['ADMIN', 'GERENTE', 'ESTOQUE', 'VENDAS', 'CAIXA'] as const) {
       expect(podeAcessar(perfil, telaInicial(perfil))).toBe(true);
     }
   });
 });
 
 describe('ações (seção 5 do escopo e SecurityConfig)', () => {
-  it('só o ADMIN altera preço, passa do limite de desconto, cancela venda e opera caixa alheio', () => {
+  it('só ADMIN e GERENTE alteram preço, passa do limite de desconto, cancela venda e opera caixa alheio', () => {
     for (const acao of ['alterarPreco', 'descontoAcimaDoLimite', 'cancelarVenda', 'operarCaixaAlheio'] as const) {
-      expect(quemPode(acao)).toEqual(['ADMIN']);
+      expect(quemPode(acao)).toEqual(['ADMIN', 'GERENTE']);
     }
   });
 
   it('custo e cadastro de produto: ADMIN e ESTOQUE', () => {
-    expect(quemPode('verCusto')).toEqual(['ADMIN', 'ESTOQUE']);
-    expect(quemPode('editarProduto')).toEqual(['ADMIN', 'ESTOQUE']);
+    expect(quemPode('verCusto')).toEqual(['ADMIN', 'GERENTE', 'ESTOQUE']);
+    expect(quemPode('editarProduto')).toEqual(['ADMIN', 'GERENTE', 'ESTOQUE']);
   });
 
   it('caixas e vendas de todos os operadores: ADMIN e VENDAS', () => {
-    expect(quemPode('verTodosOperadores')).toEqual(['ADMIN', 'VENDAS']);
+    expect(quemPode('verTodosOperadores')).toEqual(['ADMIN', 'GERENTE', 'VENDAS']);
   });
 
-  it('clientes: o balcão cadastra, VENDAS altera, só o ADMIN inativa', () => {
-    expect(quemPode('cadastrarCliente')).toEqual(['ADMIN', 'VENDAS', 'CAIXA']);
-    expect(quemPode('alterarCliente')).toEqual(['ADMIN', 'VENDAS']);
-    expect(quemPode('inativarCliente')).toEqual(['ADMIN']);
+  it('clientes: o balcão cadastra, VENDAS altera, só ADMIN e GERENTE inativam', () => {
+    expect(quemPode('cadastrarCliente')).toEqual(['ADMIN', 'GERENTE', 'VENDAS', 'CAIXA']);
+    expect(quemPode('alterarCliente')).toEqual(['ADMIN', 'GERENTE', 'VENDAS']);
+    expect(quemPode('inativarCliente')).toEqual(['ADMIN', 'GERENTE']);
   });
 
   it('OS: ADMIN e VENDAS abrem e editam; o ESTOQUE também finaliza (baixa as peças)', () => {
-    expect(quemPode('editarOs')).toEqual(['ADMIN', 'VENDAS']);
-    expect(quemPode('finalizarOs')).toEqual(['ADMIN', 'ESTOQUE', 'VENDAS']);
+    expect(quemPode('editarOs')).toEqual(['ADMIN', 'GERENTE', 'VENDAS']);
+    expect(quemPode('finalizarOs')).toEqual(['ADMIN', 'GERENTE', 'ESTOQUE', 'VENDAS']);
   });
 
-  it('auditoria só para o ADMIN', () => {
-    expect(quemPode('verAuditoria')).toEqual(['ADMIN']);
+  it('auditoria só para ADMIN e GERENTE', () => {
+    expect(quemPode('verAuditoria')).toEqual(['ADMIN', 'GERENTE']);
   });
 });

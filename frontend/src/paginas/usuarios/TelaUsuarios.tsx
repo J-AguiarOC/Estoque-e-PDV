@@ -12,7 +12,7 @@ import { acoesNoUsuario, nomeDoPerfil } from './formUsuario';
 
 type Aberto = { tipo: 'novo' } | { tipo: 'editar' | 'senha'; usuario: Usuario } | null;
 
-/** Usuários (só ADMIN). O login não muda; desativar mantém o histórico e bloqueia o acesso na hora. */
+/** Usuários (ADMIN e GERENTE; o GERENTE gerencia apenas perfis abaixo dele). O login não muda; desativar mantém o histórico e bloqueia o acesso na hora. */
 export function TelaUsuarios() {
   const logado = useUsuario();
   const consulta = useConsulta(listarUsuarios, 'usuarios');
@@ -65,12 +65,12 @@ export function TelaUsuarios() {
             </thead>
             <tbody>
               {consulta.dados.map((u) => {
-                const pode = acoesNoUsuario(u, logado.login);
+                const pode = acoesNoUsuario(u, logado.login, logado.perfil);
                 return (
                   <tr key={u.id} className={u.ativo ? undefined : 'inativo'}>
                     <td className="mono">
                       {u.login}
-                      {!pode.alternarAtivo && <span className="etiqueta">você</span>}
+                      {u.login === logado.login.toLowerCase() && <span className="etiqueta">você</span>}
                     </td>
                     <td>{u.nome}</td>
                     <td>{nomeDoPerfil(u.perfil)}</td>
@@ -79,12 +79,17 @@ export function TelaUsuarios() {
                     </td>
                     <td>{formatarDataHora(u.dataCriacao)}</td>
                     <td className="acoes-linha">
-                      <button type="button" className="secundario" onClick={() => setAberto({ tipo: 'editar', usuario: u })}>
-                        Editar
-                      </button>
-                      <button type="button" className="secundario" onClick={() => setAberto({ tipo: 'senha', usuario: u })}>
-                        Senha
-                      </button>
+                      {/* o GERENTE só age sobre perfis abaixo dele; ADMIN e outros GERENTEs ficam só para consulta */}
+                      {pode.gerenciavel && (
+                        <button type="button" className="secundario" onClick={() => setAberto({ tipo: 'editar', usuario: u })}>
+                          Editar
+                        </button>
+                      )}
+                      {pode.gerenciavel && (
+                        <button type="button" className="secundario" onClick={() => setAberto({ tipo: 'senha', usuario: u })}>
+                          Senha
+                        </button>
+                      )}
                       {pode.alternarAtivo && (
                         <button
                           type="button"
@@ -113,7 +118,7 @@ export function TelaUsuarios() {
       {aberto?.tipo === 'editar' && (
         <EditarUsuarioDialogo
           usuario={aberto.usuario}
-          proprio={!acoesNoUsuario(aberto.usuario, logado.login).mudarPerfil}
+          proprio={!acoesNoUsuario(aberto.usuario, logado.login, logado.perfil).mudarPerfil}
           aoFechar={() => setAberto(null)}
           aoSalvar={(u) => concluir(`Usuário ${u.login} atualizado.`)}
         />
@@ -121,7 +126,7 @@ export function TelaUsuarios() {
       {aberto?.tipo === 'senha' && (
         <SenhaDialogo
           usuario={aberto.usuario}
-          proprio={!acoesNoUsuario(aberto.usuario, logado.login).alternarAtivo}
+          proprio={!acoesNoUsuario(aberto.usuario, logado.login, logado.perfil).alternarAtivo}
           aoFechar={() => setAberto(null)}
           aoSalvar={() => concluir(`Senha de ${aberto.usuario.login} trocada.`)}
         />

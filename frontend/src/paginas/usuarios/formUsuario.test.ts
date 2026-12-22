@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import type { Usuario } from '../../api/tipos';
-import { acoesNoUsuario, problemasDaSenha, validarEdicao, validarNovoUsuario } from './formUsuario';
+import type { Perfil, Usuario } from '../../api/tipos';
+import { acoesNoUsuario, perfisGerenciaveis, problemasDaSenha, validarEdicao, validarNovoUsuario } from './formUsuario';
 
 describe('problemasDaSenha (espelho de PoliticaSenha; a API decide)', () => {
   it('aceita senha forte', () => {
@@ -47,11 +47,32 @@ describe('validarEdicao', () => {
 describe('acoesNoUsuario', () => {
   const u = (login: string, ativo = true): Usuario => ({ id: 1, login, nome: 'X', perfil: 'ADMIN', ativo, dataCriacao: '' });
 
+  const com = (perfil: Perfil, login = 'x'): Usuario => ({ ...u(login), perfil });
+
   it('o próprio usuário não se desativa nem muda o próprio perfil', () => {
-    expect(acoesNoUsuario(u('admin'), 'admin')).toEqual({ alternarAtivo: false, mudarPerfil: false });
+    expect(acoesNoUsuario(u('admin'), 'admin', 'ADMIN')).toEqual({ alternarAtivo: false, mudarPerfil: false, gerenciavel: true });
   });
 
-  it('os demais podem tudo (a API ainda protege o último ADMIN)', () => {
-    expect(acoesNoUsuario(u('chefe'), 'admin')).toEqual({ alternarAtivo: true, mudarPerfil: true });
+  it('o ADMIN gerencia todos os demais (a API ainda protege o último ADMIN)', () => {
+    for (const perfil of ['ADMIN', 'GERENTE', 'ESTOQUE', 'VENDAS', 'CAIXA'] as const) {
+      expect(acoesNoUsuario(com(perfil), 'admin', 'ADMIN')).toEqual({ alternarAtivo: true, mudarPerfil: true, gerenciavel: true });
+    }
+  });
+
+  it('o GERENTE gerencia APENAS perfis abaixo dele: ESTOQUE, VENDAS e CAIXA', () => {
+    for (const perfil of ['ESTOQUE', 'VENDAS', 'CAIXA'] as const) {
+      expect(acoesNoUsuario(com(perfil), 'ruan', 'GERENTE').gerenciavel).toBe(true);
+    }
+    for (const perfil of ['ADMIN', 'GERENTE'] as const) {
+      expect(acoesNoUsuario(com(perfil), 'ruan', 'GERENTE')).toEqual({ alternarAtivo: false, mudarPerfil: false, gerenciavel: false });
+    }
+  });
+});
+
+describe('perfisGerenciaveis', () => {
+  it('ADMIN escolhe qualquer perfil; GERENTE só os abaixo dele; os demais nenhum', () => {
+    expect(perfisGerenciaveis('ADMIN')).toEqual(['CAIXA', 'VENDAS', 'ESTOQUE', 'GERENTE', 'ADMIN']);
+    expect(perfisGerenciaveis('GERENTE')).toEqual(['CAIXA', 'VENDAS', 'ESTOQUE']);
+    expect(perfisGerenciaveis('VENDAS')).toEqual([]);
   });
 });

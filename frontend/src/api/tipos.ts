@@ -3,7 +3,7 @@
  * Dinheiro e quantidade chegam como número JSON; converter com util/dinheiro e util/quantidade.
  */
 
-export type Perfil = 'ADMIN' | 'ESTOQUE' | 'VENDAS' | 'CAIXA';
+export type Perfil = 'ADMIN' | 'GERENTE' | 'ESTOQUE' | 'VENDAS' | 'CAIXA';
 
 export type UnidadeMedida = 'UN' | 'CX' | 'PCT' | 'KG' | 'G' | 'M' | 'L';
 
@@ -43,7 +43,7 @@ export interface Pagina<T> {
   page: { size: number; number: number; totalElements: number; totalPages: number };
 }
 
-/** ProdutoResponse (precoCusto só chega para ADMIN e ESTOQUE) */
+/** ProdutoResponse (precoCusto só chega para ADMIN, GERENTE e ESTOQUE) */
 export interface Produto {
   id: number;
   sku: string;

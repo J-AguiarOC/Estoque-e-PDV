@@ -4,8 +4,22 @@ export const PERFIS: readonly { perfil: Perfil; nome: string; descricao: string 
   { perfil: 'CAIXA', nome: 'Caixa', descricao: 'Vende e opera o próprio caixa.' },
   { perfil: 'VENDAS', nome: 'Vendas', descricao: 'Vende, consulta todos os caixas e abre ordens de serviço.' },
   { perfil: 'ESTOQUE', nome: 'Estoque', descricao: 'Cadastra produtos, movimenta o estoque e finaliza OS.' },
-  { perfil: 'ADMIN', nome: 'Administrador', descricao: 'Tudo, inclusive usuários, auditoria, preços e cancelamentos.' },
+  {
+    perfil: 'GERENTE',
+    nome: 'Gerente',
+    descricao: 'Tudo, menos gerir Administradores e outros Gerentes: em usuários, só os perfis abaixo dele.',
+  },
+  { perfil: 'ADMIN', nome: 'Administrador', descricao: 'Tudo, inclusive gerir Gerentes e Administradores.' },
 ];
+
+/** Perfis que o GERENTE gerencia: APENAS os abaixo dele (espelho de Perfil.abaixoDoGerente). */
+const ABAIXO_DO_GERENTE: readonly Perfil[] = ['CAIXA', 'VENDAS', 'ESTOQUE'];
+
+/** O ADMIN gerencia qualquer perfil; o GERENTE, só os abaixo dele; os demais nenhum (a API confere). */
+export function perfisGerenciaveis(logado: Perfil): readonly Perfil[] {
+  if (logado === 'ADMIN') return PERFIS.map((p) => p.perfil);
+  return logado === 'GERENTE' ? ABAIXO_DO_GERENTE : [];
+}
 
 export function nomeDoPerfil(p: Perfil): string {
   return PERFIS.find((x) => x.perfil === p)?.nome ?? p;
@@ -61,8 +75,16 @@ export function validarEdicao(f: UsuarioAtualizacaoRequest): {
   return nome ? { req: null, erros: { nome } } : { req: { nome: f.nome.trim(), perfil: f.perfil }, erros: {} };
 }
 
-/** O próprio usuário logado não se desativa nem tira o próprio perfil (a API recusa com 422). */
-export function acoesNoUsuario(u: Usuario, loginLogado: string): { alternarAtivo: boolean; mudarPerfil: boolean } {
+/**
+ * O próprio usuário logado não se desativa nem tira o próprio perfil, e o GERENTE só age sobre perfis abaixo
+ * dele (`gerenciavel`); a API recusa o resto com 422.
+ */
+export function acoesNoUsuario(
+  u: Usuario,
+  loginLogado: string,
+  perfilLogado: Perfil,
+): { alternarAtivo: boolean; mudarPerfil: boolean; gerenciavel: boolean } {
   const proprio = u.login === loginLogado.toLowerCase();
-  return { alternarAtivo: !proprio, mudarPerfil: !proprio };
+  const gerenciavel = perfisGerenciaveis(perfilLogado).includes(u.perfil);
+  return { alternarAtivo: !proprio && gerenciavel, mudarPerfil: !proprio && gerenciavel, gerenciavel };
 }

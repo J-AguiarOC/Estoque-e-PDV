@@ -87,7 +87,7 @@ Ensaio de 2026-12-07 (Windows 11, Docker Desktop 29.9, `git clone` do GitHub num
 6. Abra `https://SEU-ENDERECO` e entre com `admin` e a senha do `ADMIN_PASSWORD`.
 7. **Troque a senha do admin:** menu **Usuários** → linha do `admin` → **Senha**. A nova precisa de 10 ou mais caracteres, com minúscula, maiúscula e número, e não pode conter o login.
 8. **Apague o valor de `ADMIN_PASSWORD` no `.env`** e rode `docker compose up -d`. Enquanto ele ficar no ambiente, a API avisa no log a cada subida.
-9. Em **Usuários** → **Novo usuário**, cadastre os usuários da loja, um por pessoa, com o perfil certo (ver o relatório de implantação). Passe a senha inicial pessoalmente.
+9. Em **Usuários** → **Novo usuário**, cadastre os usuários da loja, um por pessoa, com o perfil certo (ver o relatório de implantação). Passe a senha inicial pessoalmente. O dono fica com o `admin`; o braço direito entra como **Gerente**: ele cria, altera e desativa usuários de Estoque, Vendas e Caixa, mas não mexe em Administradores nem em outros Gerentes (só o ADMIN faz isso). Se ele sair da loja, desative o login no mesmo dia.
 10. Agende o backup e a cópia para fora do servidor (abaixo).
 
 ### Instalação feita antes do usuário da aplicação

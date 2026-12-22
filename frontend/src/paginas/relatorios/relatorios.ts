@@ -9,13 +9,13 @@ export type Aba = 'vendas' | 'produtos' | 'devolucoes' | 'caixas' | 'estoque' | 
 
 export const ABAS: readonly { aba: Aba; titulo: string; perfis: readonly Perfil[] }[] = [
   // relatórios de vendas: o CAIXA recebe só os próprios dados (escopo, seção 5)
-  { aba: 'vendas', titulo: 'Vendas', perfis: ['ADMIN', 'VENDAS', 'CAIXA'] },
-  { aba: 'produtos', titulo: 'Mais vendidos', perfis: ['ADMIN', 'VENDAS', 'CAIXA'] },
-  { aba: 'devolucoes', titulo: 'Cancelamentos e devoluções', perfis: ['ADMIN', 'VENDAS', 'CAIXA'] },
-  { aba: 'caixas', titulo: 'Fechamentos de caixa', perfis: ['ADMIN', 'VENDAS', 'CAIXA'] },
+  { aba: 'vendas', titulo: 'Vendas', perfis: ['ADMIN', 'GERENTE', 'VENDAS', 'CAIXA'] },
+  { aba: 'produtos', titulo: 'Mais vendidos', perfis: ['ADMIN', 'GERENTE', 'VENDAS', 'CAIXA'] },
+  { aba: 'devolucoes', titulo: 'Cancelamentos e devoluções', perfis: ['ADMIN', 'GERENTE', 'VENDAS', 'CAIXA'] },
+  { aba: 'caixas', titulo: 'Fechamentos de caixa', perfis: ['ADMIN', 'GERENTE', 'VENDAS', 'CAIXA'] },
   // relatórios de estoque: baixo estoque também para VENDAS; valor e Curva ABC, ADMIN e ESTOQUE
-  { aba: 'estoque', titulo: 'Estoque', perfis: ['ADMIN', 'ESTOQUE', 'VENDAS'] },
-  { aba: 'curva', titulo: 'Curva ABC', perfis: ['ADMIN', 'ESTOQUE'] },
+  { aba: 'estoque', titulo: 'Estoque', perfis: ['ADMIN', 'GERENTE', 'ESTOQUE', 'VENDAS'] },
+  { aba: 'curva', titulo: 'Curva ABC', perfis: ['ADMIN', 'GERENTE', 'ESTOQUE'] },
 ];
 
 export function abasDo(perfil: Perfil): Aba[] {
@@ -24,7 +24,7 @@ export function abasDo(perfil: Perfil): Aba[] {
 
 /** O valor do estoque mostra custo: só ADMIN e ESTOQUE (o VENDAS vê só o baixo estoque). */
 export function veValorDoEstoque(perfil: Perfil): boolean {
-  return perfil === 'ADMIN' || perfil === 'ESTOQUE';
+  return perfil === 'ADMIN' || perfil === 'GERENTE' || perfil === 'ESTOQUE';
 }
 
 /** A aba de estoque é uma foto de agora: não usa período. */
