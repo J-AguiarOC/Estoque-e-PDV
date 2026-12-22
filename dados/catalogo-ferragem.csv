@@ -1,0 +1,330 @@
+﻿sku;nome;codigo_barras;preco_custo;preco_venda;estoque_inicial;estoque_minimo;unidade;descricao
+PSX-1-4x1;Parafuso sextavado zincado 1/4 x 1 pol;2100000000012;0,32;0,70;300;60;UN;Aço zincado, com rosca
+PSX-1-4x2;Parafuso sextavado zincado 1/4 x 2 pol;2100000000029;0,45;0,95;300;60;UN;Aço zincado, com rosca
+PSX-5-16x2;Parafuso sextavado zincado 5/16 x 2 pol;2100000000036;0,70;1,50;300;60;UN;Aço zincado, com rosca
+PSX-3-8x2;Parafuso sextavado zincado 3/8 x 2 pol;2100000000043;0,95;2,00;300;60;UN;Aço zincado, com rosca
+PSX-3-8x3;Parafuso sextavado zincado 3/8 x 3 pol;2100000000050;1,30;2,75;300;60;UN;Aço zincado, com rosca
+PSX-1-2x3;Parafuso sextavado zincado 1/2 x 3 pol;2100000000067;2,10;4,45;300;60;UN;Aço zincado, com rosca
+PPH-3-5x25;Parafuso Phillips cabeça chata 3,5 x 25 mm (cx 100);2100000000074;18,00;28,90;40;8;CX;Caixa com 100 unidades
+PPH-4-0x30;Parafuso Phillips cabeça chata 4,0 x 30 mm (cx 100);2100000000081;24,00;38,90;40;8;CX;Caixa com 100 unidades
+PPH-4-5x40;Parafuso Phillips cabeça chata 4,5 x 40 mm (cx 100);2100000000098;33,00;52,90;40;8;CX;Caixa com 100 unidades
+PPH-5-0x50;Parafuso Phillips cabeça chata 5,0 x 50 mm (cx 100);2100000000104;45,00;72,90;40;8;CX;Caixa com 100 unidades
+PPH-6-0x60;Parafuso Phillips cabeça chata 6,0 x 60 mm (cx 100);2100000000111;62,00;99,90;40;8;CX;Caixa com 100 unidades
+PAP-4-2x19;Parafuso autoperfurante 4,2 x 19 mm (cx 100);2100000000128;12,00;20,90;30;6;CX;Ponta broca, para chapa
+PAP-4-8x32;Parafuso autoperfurante 4,8 x 32 mm (cx 100);2100000000135;19,00;32,90;30;6;CX;Ponta broca, para chapa
+PAP-5-5x38;Parafuso autoperfurante 5,5 x 38 mm (cx 100);2100000000142;28,00;47,90;30;6;CX;Ponta broca, para chapa
+PDW-3-5x25;Parafuso drywall ponta agulha 3,5 x 25 mm (cx 100);2100000000159;14,00;23,90;30;6;CX;Fosfatizado
+PDW-4-5x45;Parafuso drywall ponta agulha 4,5 x 45 mm (cx 100);2100000000166;26,00;44,90;30;6;CX;Fosfatizado
+POR-M6;Porca sextavada zincada M6;2100000000173;0,10;0,25;400;80;UN;
+ARL-M6;Arruela lisa zincada M6;2100000000180;0,05;0,15;400;80;UN;
+ARP-M6;Arruela de pressão M6;2100000000197;0,06;0,20;300;60;UN;
+POR-M8;Porca sextavada zincada M8;2100000000203;0,18;0,45;400;80;UN;
+ARL-M8;Arruela lisa zincada M8;2100000000210;0,09;0,25;400;80;UN;
+ARP-M8;Arruela de pressão M8;2100000000227;0,11;0,30;300;60;UN;
+POR-M10;Porca sextavada zincada M10;2100000000234;0,30;0,75;400;80;UN;
+ARL-M10;Arruela lisa zincada M10;2100000000241;0,15;0,40;400;80;UN;
+ARP-M10;Arruela de pressão M10;2100000000258;0,18;0,50;300;60;UN;
+POR-M12;Porca sextavada zincada M12;2100000000265;0,55;1,35;400;80;UN;
+ARL-M12;Arruela lisa zincada M12;2100000000272;0,28;0,75;400;80;UN;
+ARP-M12;Arruela de pressão M12;2100000000289;0,33;0,90;300;60;UN;
+BRR-M8;Barra roscada zincada M8 x 1 m;2100000000296;7,50;13,90;50;10;UN;
+BRR-M10;Barra roscada zincada M10 x 1 m;2100000000302;11,00;19,90;50;10;UN;
+BRR-M12;Barra roscada zincada M12 x 1 m;2100000000319;16,00;28,90;50;10;UN;
+BUC-5;Bucha de nylon 5 mm (pct 100);2100000000326;8,00;15,90;60;12;PCT;Pacote com 100 unidades
+BUC-6;Bucha de nylon 6 mm (pct 100);2100000000333;10,00;19,90;60;12;PCT;Pacote com 100 unidades
+BUC-8;Bucha de nylon 8 mm (pct 100);2100000000340;16,00;30,90;60;12;PCT;Pacote com 100 unidades
+BUC-10;Bucha de nylon 10 mm (pct 100);2100000000357;24,00;45,90;60;12;PCT;Pacote com 100 unidades
+PRG-15x15;Prego com cabeça 15 x 15;2100000000364;13,50;22,90;40;10;KG;Vendido por quilo
+PRG-17x21;Prego com cabeça 17 x 21;2100000000371;14,00;23,90;40;10;KG;Vendido por quilo
+PRG-18x27;Prego com cabeça 18 x 27;2100000000388;14,50;23,90;40;10;KG;Vendido por quilo
+PRG-19x36;Prego com cabeça 19 x 36;2100000000395;15,00;24,90;40;10;KG;Vendido por quilo
+PRG-22x48;Prego com cabeça 22 x 48;2100000000401;15,50;25,90;40;10;KG;Vendido por quilo
+PRG-TEL;Prego para telhado com arruela;2100000000418;19,00;32,90;20;5;KG;
+PRG-ACO;Prego de aço 18 x 27;2100000000425;9,00;16,90;40;8;CX;Caixa 50 g
+REB-3-2x8;Rebite de repuxo (pop) 3,2 x 8 mm (cx 100);2100000000432;9,00;17,90;40;8;CX;
+REB-4-0x12;Rebite de repuxo (pop) 4,0 x 12 mm (cx 100);2100000000449;12,00;22,90;40;8;CX;
+REB-4-8x16;Rebite de repuxo (pop) 4,8 x 16 mm (cx 100);2100000000456;17,00;32,90;40;8;CX;
+ABN-2-5x100;Abraçadeira de nylon 2,5 x 100 mm (pct 100);2100000000463;7,00;13,90;50;10;PCT;
+ABN-3-6x200;Abraçadeira de nylon 3,6 x 200 mm (pct 100);2100000000470;14,00;26,90;50;10;PCT;
+ABN-4-8x300;Abraçadeira de nylon 4,8 x 300 mm (pct 100);2100000000487;24,00;45,90;50;10;PCT;
+ABR-1-2;Abraçadeira com parafuso rosca sem fim 1/2 pol;2100000000494;0,80;1,80;100;20;UN;
+ABR-3-4;Abraçadeira com parafuso rosca sem fim 3/4 pol;2100000000500;1,10;2,45;100;20;UN;
+ABR-1;Abraçadeira com parafuso rosca sem fim 1 pol;2100000000517;1,60;3,55;100;20;UN;
+ABR-11-4;Abraçadeira com parafuso rosca sem fim 1 1/4 pol;2100000000524;2,30;5,10;100;20;UN;
+CHB-8x60;Chumbador parabolt 8 x 60 mm;2100000000531;2,60;5,50;120;24;UN;
+CHB-10x75;Chumbador parabolt 10 x 75 mm;2100000000548;3,90;8,20;120;24;UN;
+CHB-12x100;Chumbador parabolt 12 x 100 mm;2100000000555;6,50;13,90;120;24;UN;
+DOB-2;Dobradiça de aço 2 pol;2100000000562;3,20;7,05;80;16;UN;
+DOB-3;Dobradiça de aço 3 pol;2100000000579;4,60;10,90;80;16;UN;
+DOB-4;Dobradiça de aço 4 pol;2100000000586;7,90;17,90;80;16;UN;
+CAD-30;Cadeado de latão 30 mm;2100000000593;14,00;30,90;40;8;UN;Com 2 chaves
+CAD-40;Cadeado de latão 40 mm;2100000000609;19,00;41,90;40;8;UN;Com 2 chaves
+CAD-50;Cadeado de latão 50 mm;2100000000616;27,00;59,90;30;6;UN;Com 2 chaves
+FEC-BAN;Fechadura para banheiro cromada;2100000000623;29,00;58,90;15;3;UN;
+FEC-EXT;Fechadura externa cromada com chave;2100000000630;42,00;84,90;15;3;UN;
+TRN-12;Trinco de segurança 12 cm;2100000000647;6,00;13,90;40;8;UN;
+COR-30;Corrente galvanizada 5 mm;2100000000654;8,50;15,90;60;15;M;Vendida por metro
+COR-45;Corrente galvanizada 8 mm;2100000000661;14,00;25,90;40;10;M;Vendida por metro
+CAB-AC4;Cabo de aço 4 mm;2100000000678;3,50;6,70;100;20;M;Vendido por metro
+CAB-AC6;Cabo de aço 6 mm;2100000000685;6,00;11,90;100;20;M;Vendido por metro
+CLP-6;Clipe para cabo de aço 6 mm;2100000000692;1,40;3,40;150;30;UN;
+MAS-8;Mão-francesa de aço 20 cm;2100000000708;8,00;16,90;40;8;UN;
+CAN-L;Cantoneira de aço 3/4 pol;2100000000715;1,90;4,40;100;20;UN;
+MAR-U200;Martelo unha cabo de madeira 200 g;2100000000722;18,00;34,90;20;4;UN;
+MAR-U300;Martelo unha cabo de madeira 300 g;2100000000739;24,00;45,90;20;4;UN;
+MAR-U500;Martelo unha cabo de madeira 500 g;2100000000746;33,00;62,90;20;4;UN;
+MAR-BOR;Marreta de aço 1 kg cabo madeira;2100000000753;38,00;72,90;12;3;UN;
+MAR-BOR2;Marreta de aço 2 kg cabo madeira;2100000000760;55,00;104,90;10;2;UN;
+MAR-BOL;Martelo de borracha 450 g;2100000000777;26,00;49,90;12;3;UN;
+CHF-1-8;Chave de fenda ponta chata 1/8 pol;2100000000784;4,00;8,40;40;8;UN;
+CHF-1-4;Chave de fenda ponta chata 1/4 pol;2100000000791;6,00;12,90;40;8;UN;
+CHF-3-1;Chave de fenda ponta chata 3/16 pol;2100000000807;5,00;10,90;40;8;UN;
+CHP-1-8;Chave Phillips 1/8 pol;2100000000814;4,20;8,85;40;8;UN;
+CHP-1-4;Chave Phillips 1/4 pol;2100000000821;6,40;13,90;40;8;UN;
+CHP-3-1;Chave Phillips 3/16 pol;2100000000838;5,30;11,90;40;8;UN;
+CHJ-8;Jogo de chaves de fenda e Phillips 8 peças;2100000000845;32,00;64,90;15;3;UN;
+CHC-8;Chave combinada 8 mm;2100000000852;5,00;10,90;25;5;UN;
+CHC-10;Chave combinada 10 mm;2100000000869;5,50;11,90;25;5;UN;
+CHC-12;Chave combinada 12 mm;2100000000876;6,00;12,90;25;5;UN;
+CHC-13;Chave combinada 13 mm;2100000000883;6,50;13,90;25;5;UN;
+CHC-14;Chave combinada 14 mm;2100000000890;7,00;14,90;25;5;UN;
+CHC-17;Chave combinada 17 mm;2100000000906;9,00;18,90;25;5;UN;
+CHC-19;Chave combinada 19 mm;2100000000913;10,50;22,90;25;5;UN;
+CHC-JG;Jogo de chaves combinadas 8 a 19 mm (12 peças);2100000000920;115,00;204,90;8;2;UN;
+CHI-6;Chave inglesa 6 pol;2100000000937;22,00;44,90;15;3;UN;
+CHI-10;Chave inglesa 10 pol;2100000000944;34,00;68,90;15;3;UN;
+CHI-12;Chave inglesa 12 pol;2100000000951;46,00;92,90;12;3;UN;
+CHG-14;Chave grifo 14 pol;2100000000968;39,00;78,90;12;3;UN;
+CHG-18;Chave grifo 18 pol;2100000000975;58,00;114,90;10;2;UN;
+CHL-JG;Jogo de chaves Allen 9 peças;2100000000982;18,00;37,90;20;4;UN;
+SOQ-40;Jogo de soquetes 40 peças;2100000000999;125,00;224,90;8;2;UN;
+ALI-6;Alicate universal 8 pol;2100000001002;29,00;58,90;20;4;UN;
+ALC-6;Alicate de corte diagonal 6 pol;2100000001019;27,00;54,90;15;3;UN;
+ALB-8;Alicate bico meia cana 8 pol;2100000001026;31,00;62,90;15;3;UN;
+ALP-10;Alicate de pressão 10 pol;2100000001033;36,00;72,90;15;3;UN;
+ALR-B;Alicate rebitador manual;2100000001040;42,00;84,90;10;2;UN;
+SER-18;Serrote de poda 18 pol;2100000001057;28,00;56,90;12;3;UN;
+ARC-12;Arco de serra 12 pol;2100000001064;19,00;39,90;20;4;UN;
+LAM-ARC;Lâmina de serra para arco 12 pol (pct 10);2100000001071;17,00;32,90;30;6;PCT;
+SER-TIC;Serra tico-tico manual;2100000001088;31,00;62,90;8;2;UN;
+ESQ-30;Esquadro de aço 30 cm;2100000001095;21,00;42,90;15;3;UN;
+PLA-9;Plaina de madeira 9 pol;2100000001101;52,00;98,90;6;2;UN;
+FOR-1;Formão 1 pol;2100000001118;17,00;35,90;15;3;UN;
+TRN-25;Trena de aço 5 m;2100000001125;13,00;28,90;40;8;UN;
+TRN-35;Trena de aço 8 m;2100000001132;23,00;48,90;30;6;UN;
+TRN-LG;Trena a laser 40 m;2100000001149;135,00;229,90;5;1;UN;
+NIV-30;Nível de alumínio 30 cm;2100000001156;18,00;37,90;20;4;UN;
+NIV-60;Nível de alumínio 60 cm;2100000001163;34,00;68,90;15;3;UN;
+PRU-AP;Prumo de parede 500 g;2100000001170;19,00;39,90;15;3;UN;
+PAQ-150;Paquímetro de aço 150 mm;2100000001187;65,00;124,90;8;2;UN;
+ESP-GR;Espátula de aço 8 cm;2100000001194;8,00;17,90;30;6;UN;
+ESP-PD;Desempenadeira de aço dentada;2100000001200;14,00;29,90;25;5;UN;
+COL-ped;Colher de pedreiro 8 pol;2100000001217;16,00;33,90;25;5;UN;
+PA-QUA;Pá quadrada cabo longo;2100000001224;43,00;81,90;12;3;UN;
+PA-COV;Pá de bico cabo longo;2100000001231;43,00;81,90;12;3;UN;
+ENX-ZU;Enxada 2,5 lb com cabo;2100000001248;39,00;74,90;12;3;UN;
+PIC-PN;Picareta com cabo;2100000001255;68,00;119,90;6;2;UN;
+CAR-MAO;Carrinho de mão 60 L;2100000001262;185,00;294,90;6;2;UN;
+EST-ESC;Escada de alumínio 5 degraus;2100000001279;235,00;374,90;4;1;UN;
+EST-ESC8;Escada de alumínio 8 degraus;2100000001286;360,00;559,90;3;1;UN;
+FUR-500;Furadeira de impacto 500 W 3/8 pol;2100000001293;165,00;264,90;6;2;UN;110 V
+FUR-710;Furadeira de impacto 710 W 1/2 pol;2100000001309;235,00;364,90;5;2;UN;220 V
+FUR-BAT;Furadeira/parafusadeira a bateria 12 V;2100000001316;260,00;404,90;5;2;UN;Com 2 baterias
+PAR-18V;Parafusadeira a bateria 18 V;2100000001323;385,00;579,90;4;1;UN;Com 2 baterias e maleta
+ESM-4;Esmerilhadeira angular 4.1/2 pol 850 W;2100000001330;215,00;334,90;6;2;UN;
+ESM-7;Esmerilhadeira angular 7 pol 2200 W;2100000001347;420,00;629,90;3;1;UN;
+SER-CIR;Serra circular 7.1/4 pol 1500 W;2100000001354;330,00;494,90;4;1;UN;
+SER-MAR;Serra mármore 1300 W;2100000001361;245,00;379,90;5;2;UN;
+SER-TIC-E;Serra tico-tico 550 W;2100000001378;235,00;364,90;4;1;UN;
+LIX-OR;Lixadeira orbital 250 W;2100000001385;185,00;284,90;5;2;UN;
+PLN-EL;Plaina elétrica 750 W;2100000001392;295,00;439,90;3;1;UN;
+RET-TUP;Micro retífica 135 W com acessórios;2100000001408;125,00;204,90;6;2;UN;
+MAR-ROM;Martelete rompedor 1100 W;2100000001415;650,00;939,90;3;1;UN;
+SOP-TER;Soprador térmico 2000 W;2100000001422;125,00;199,90;5;2;UN;
+COM-24;Compressor de ar 24 L 2 HP;2100000001439;890,00;1244,90;2;1;UN;
+COM-50;Compressor de ar 50 L 2,5 HP;2100000001446;1290,00;1804,90;2;1;UN;
+PIS-TIN;Pistola de pintura gravidade;2100000001453;95,00;159,90;6;2;UN;
+SOL-INV;Máquina de solda inversora 200 A;2100000001460;620,00;899,90;3;1;UN;
+SOL-ELE;Eletrodo de solda 6013 2,5 mm;2100000001477;24,00;38,90;60;15;KG;Vendido por quilo
+SOL-MAS;Máscara de solda automática;2100000001484;135,00;224,90;6;2;UN;
+BET-150;Betoneira 150 L 1/2 CV;2100000001491;2450,00;3184,90;1;1;UN;
+ROC-GAS;Roçadeira a gasolina 43 cc;2100000001507;890,00;1244,90;2;1;UN;
+MOT-GER;Gerador a gasolina 2,5 kVA;2100000001514;1980,00;2574,90;1;1;UN;
+MOT-BOM;Motobomba 1 CV;2100000001521;520,00;754,90;3;1;UN;
+LAV-ALP;Lavadora de alta pressão 1500 W;2100000001538;490,00;734,90;3;1;UN;
+AFI-BAN;Esmeril de bancada 6 pol;2100000001545;295,00;439,90;3;1;UN;
+MOR-4;Morsa de bancada nº 4;2100000001552;98,00;164,90;5;2;UN;
+EXT-20;Extensão elétrica 20 m 2,5 mm;2100000001569;85,00;144,90;10;3;UN;
+EXT-10;Extensão elétrica 10 m 1,5 mm;2100000001576;42,00;75,90;15;4;UN;
+BRC-AC3;Broca para aço rápido 3 mm;2100000001583;1,90;4,20;50;10;UN;
+BRC-AC4;Broca para aço rápido 4 mm;2100000001590;2,30;5,10;50;10;UN;
+BRC-AC5;Broca para aço rápido 5 mm;2100000001606;2,90;6,40;50;10;UN;
+BRC-AC6;Broca para aço rápido 6 mm;2100000001613;3,60;7,95;50;10;UN;
+BRC-AC8;Broca para aço rápido 8 mm;2100000001620;5,20;11,90;50;10;UN;
+BRC-AC10;Broca para aço rápido 10 mm;2100000001637;7,80;17,90;50;10;UN;
+BRC-WD5;Broca para concreto vídia 5 mm;2100000001644;3,60;7,95;50;10;UN;
+BRC-WD6;Broca para concreto vídia 6 mm;2100000001651;4,20;9,25;50;10;UN;
+BRC-WD8;Broca para concreto vídia 8 mm;2100000001668;5,90;12,90;50;10;UN;
+BRC-WD10;Broca para concreto vídia 10 mm;2100000001675;8,50;18,90;50;10;UN;
+BRC-WD12;Broca para concreto vídia 12 mm;2100000001682;12,00;26,90;50;10;UN;
+BRC-MD6;Broca para madeira 6 mm;2100000001699;4,00;8,80;30;6;UN;
+BRC-MD10;Broca para madeira 10 mm;2100000001705;6,40;14,90;30;6;UN;
+BRC-MD16;Broca para madeira 16 mm;2100000001712;12,00;26,90;30;6;UN;
+BRC-MD25;Broca para madeira 25 mm;2100000001729;19,00;41,90;30;6;UN;
+SER-COP;Serra copo bimetálica 51 mm;2100000001736;31,00;62,90;10;2;UN;
+DIS-COR;Disco de corte inox 4.1/2 pol;2100000001743;3,40;7,50;200;40;UN;
+DIS-COM;Disco de corte metal 7 pol;2100000001750;5,90;12,90;100;20;UN;
+DIS-DES;Disco de desbaste 4.1/2 pol;2100000001767;4,60;10,90;100;20;UN;
+DIS-DIA;Disco diamantado segmentado 110 mm;2100000001774;19,00;38,90;30;6;UN;
+DIS-LIX;Disco de lixa flap grão 80;2100000001781;5,50;12,90;80;16;UN;
+LIX-F80;Folha de lixa para madeira grão 80;2100000001798;1,00;2,80;300;60;UN;
+LIX-F120;Folha de lixa para madeira grão 120;2100000001804;1,00;2,80;300;60;UN;
+LIX-F180;Folha de lixa para madeira grão 180;2100000001811;1,00;2,80;300;60;UN;
+LIX-F220;Folha de lixa para madeira grão 220;2100000001828;1,00;2,80;300;60;UN;
+LIX-F320;Folha de lixa para madeira grão 320;2100000001835;1,00;2,80;300;60;UN;
+LIX-A100;Folha de lixa d'água grão 100;2100000001842;1,10;3,00;200;40;UN;
+LIX-A150;Folha de lixa d'água grão 150;2100000001859;1,10;3,00;200;40;UN;
+LIX-A220;Folha de lixa d'água grão 220;2100000001866;1,10;3,00;200;40;UN;
+LIX-A320;Folha de lixa d'água grão 320;2100000001873;1,10;3,00;200;40;UN;
+ESC-AC;Escova de aço manual 4 fileiras;2100000001880;6,50;14,90;30;6;UN;
+ESC-CP;Escova de aço copo 3 pol;2100000001897;14,00;28,90;15;3;UN;
+EPI-CAP;Capacete de segurança com carneira;2100000001903;14,00;30,90;40;8;UN;
+EPI-OCU;Óculos de proteção incolor;2100000001910;5,50;13,90;100;20;UN;
+EPI-OCS;Óculos de proteção escuro;2100000001927;6,00;14,90;60;12;UN;
+EPI-PRO;Protetor auricular tipo plug (par);2100000001934;1,30;3,90;300;60;UN;
+EPI-CON;Protetor auricular concha;2100000001941;16,00;33,90;25;5;UN;
+EPI-MAS;Máscara PFF2 sem válvula;2100000001958;2,70;7,05;200;40;UN;
+EPI-MAV;Máscara PFF2 com válvula;2100000001965;4,80;11,90;120;24;UN;
+EPI-RES;Respirador semifacial com filtro;2100000001972;58,00;109,90;10;2;UN;
+EPI-LVA;Luva de vaqueta;2100000001989;11,00;24,90;60;12;UN;Par
+EPI-LVR;Luva de raspa cano curto;2100000001996;9,00;19,90;60;12;UN;Par
+EPI-LVP;Luva pigmentada de malha;2100000002009;3,20;8,35;200;40;UN;Par
+EPI-LVL;Luva de látex antiderrapante;2100000002016;4,00;10,90;150;30;UN;Par
+EPI-LVN;Luva nitrílica descartável (cx 100);2100000002023;36,00;64,90;20;4;CX;
+EPI-BOT;Botina de segurança com bico de aço nº 40;2100000002030;62,00;119,90;12;3;UN;
+EPI-BOP;Botina de segurança com bico de aço nº 42;2100000002047;62,00;119,90;12;3;UN;
+EPI-BOR;Bota de PVC cano longo nº 41;2100000002054;36,00;72,90;15;3;UN;
+EPI-CIN;Cinto de segurança tipo paraquedista;2100000002061;125,00;224,90;6;2;UN;
+EPI-TRA;Talabarte de segurança com absorvedor;2100000002078;98,00;174,90;6;2;UN;
+EPI-COL;Colete refletivo laranja;2100000002085;14,00;30,90;30;6;UN;
+EPI-AVE;Avental de raspa;2100000002092;32,00;64,90;10;2;UN;
+EPI-VIS;Protetor facial incolor;2100000002108;19,00;39,90;15;3;UN;
+EPI-MAN;Mangote de raspa;2100000002115;18,00;37,90;15;3;UN;Par
+EPI-PER;Perneira de raspa;2100000002122;35,00;70,90;8;2;UN;Par
+EPI-BAL;Balaclava de proteção solar;2100000002139;7,50;18,90;40;8;UN;
+EPI-EXT;Extintor de pó químico ABC 4 kg;2100000002146;125,00;199,90;6;2;UN;
+EPI-CON-T;Cone de sinalização 75 cm;2100000002153;34,00;64,90;10;2;UN;
+EPI-FIT;Fita zebrada 200 m;2100000002160;14,00;29,90;20;4;UN;
+FIO-1-5;Cabo flexível 1,5 mm (metro);2100000002177;1,10;2,00;200;50;M;Vendido por metro
+FIO-2-5;Cabo flexível 2,5 mm (metro);2100000002184;1,70;3,10;200;50;M;Vendido por metro
+FIO-4;Cabo flexível 4 mm (metro);2100000002191;2,80;5,05;200;50;M;Vendido por metro
+FIO-6;Cabo flexível 6 mm (metro);2100000002207;4,20;7,60;200;50;M;Vendido por metro
+FIO-10;Cabo flexível 10 mm (metro);2100000002214;7,40;13,90;200;50;M;Vendido por metro
+TOM-2P;Tomada 2P+T 10 A com placa;2100000002221;6,50;14,90;100;20;UN;
+TOM-20;Tomada 2P+T 20 A com placa;2100000002238;8,00;18,90;80;16;UN;
+INT-S;Interruptor simples com placa;2100000002245;5,50;13,90;100;20;UN;
+INT-D;Interruptor duplo com placa;2100000002252;8,50;19,90;60;12;UN;
+INT-PAR;Interruptor paralelo com placa;2100000002269;9,50;21,90;50;10;UN;
+DIS-20;Disjuntor monopolar 20 A;2100000002276;9,00;19,90;60;12;UN;
+DIS-32;Disjuntor bipolar 32 A;2100000002283;32,00;60,90;30;6;UN;
+DIS-DR;Interruptor diferencial DR 40 A;2100000002290;115,00;194,90;8;2;UN;
+LAM-LED9;Lâmpada LED bulbo 9 W branca fria;2100000002306;4,50;10,90;200;40;UN;
+LAM-LE12;Lâmpada LED bulbo 12 W branca quente;2100000002313;6,50;14,90;150;30;UN;
+LAM-TUB;Lâmpada LED tubular 18 W 1,20 m;2100000002320;13,00;27,90;60;12;UN;
+REF-LED;Refletor LED 50 W;2100000002337;42,00;79,90;15;3;UN;
+FIT-ISO;Fita isolante 20 m;2100000002344;3,90;9,40;150;30;UN;
+FIT-ISA;Fita isolante autofusão;2100000002351;12,00;24,90;30;6;UN;
+CON-EMD;Conector de emenda 3 vias (pct 20);2100000002368;9,00;18,90;40;8;PCT;
+PLU-10;Plugue macho 2P+T 10 A;2100000002375;3,90;9,80;100;20;UN;
+PIL-AA;Pilha alcalina AA (cartela 4);2100000002382;11,00;22,90;60;12;UN;
+BAT-9V;Bateria alcalina 9 V;2100000002399;9,50;19,90;30;6;UN;
+ELD-20;Eletroduto corrugado 3/4 pol;2100000002405;1,40;2,80;300;60;M;Vendido por metro
+CX-4X2;Caixa de luz 4x2 PVC;2100000002412;1,40;3,65;200;40;UN;
+TUB-PV20;Tubo PVC soldável 20 mm (barra 6 m);2100000002429;17,00;28,90;30;6;UN;Barra de 6 metros
+TUB-PV25;Tubo PVC soldável 25 mm (barra 6 m);2100000002436;24,50;41,90;30;6;UN;Barra de 6 metros
+TUB-PV32;Tubo PVC soldável 32 mm (barra 6 m);2100000002443;41,00;69,90;30;6;UN;Barra de 6 metros
+TUB-PV40;Tubo PVC soldável 40 mm (barra 6 m);2100000002450;60,00;99,90;30;6;UN;Barra de 6 metros
+TUB-PV50;Tubo PVC soldável 50 mm (barra 6 m);2100000002467;75,00;129,90;30;6;UN;Barra de 6 metros
+JOE-20;Joelho PVC 90° soldável 20 mm;2100000002474;0,90;2,20;200;40;UN;
+TEE-20;Tê PVC soldável 20 mm;2100000002481;1,17;2,85;150;30;UN;
+LUV-20;Luva PVC soldável 20 mm;2100000002498;0,72;1,75;150;30;UN;
+JOE-25;Joelho PVC 90° soldável 25 mm;2100000002504;1,30;3,15;200;40;UN;
+TEE-25;Tê PVC soldável 25 mm;2100000002511;1,69;4,10;150;30;UN;
+LUV-25;Luva PVC soldável 25 mm;2100000002528;1,04;2,50;150;30;UN;
+JOE-32;Joelho PVC 90° soldável 32 mm;2100000002535;2,60;6,25;200;40;UN;
+TEE-32;Tê PVC soldável 32 mm;2100000002542;3,38;8,15;150;30;UN;
+LUV-32;Luva PVC soldável 32 mm;2100000002559;2,08;5,00;150;30;UN;
+REG-GV1-2;Registro de gaveta 1/2 pol;2100000002566;12,00;24,90;30;6;UN;
+REG-ES1-2;Registro de esfera 1/2 pol;2100000002573;10,80;21,90;40;8;UN;
+REG-GV3-4;Registro de gaveta 3/4 pol;2100000002580;16,00;32,90;30;6;UN;
+REG-ES3-4;Registro de esfera 3/4 pol;2100000002597;14,40;28,90;40;8;UN;
+TOR-JAR;Torneira de jardim 1/2 pol;2100000002603;11,00;23,90;40;8;UN;
+TOR-LAV;Torneira para lavatório cromada;2100000002610;32,00;64,90;15;3;UN;
+TOR-COZ;Torneira de cozinha bica móvel;2100000002627;45,00;90,90;15;3;UN;
+CHU-EL;Chuveiro elétrico 5500 W;2100000002634;42,00;79,90;12;3;UN;
+VAS-SIF;Sifão sanfonado universal;2100000002641;7,50;16,90;40;8;UN;
+FLX-40;Flexível trançado inox 40 cm;2100000002658;8,00;18,90;60;12;UN;
+FIT-VED;Fita veda-rosca 18 mm x 50 m;2100000002665;4,20;9,70;150;30;UN;
+COL-PVC;Adesivo para PVC 175 g;2100000002672;13,00;26,90;30;6;UN;
+MAN-JAR;Mangueira de jardim 1/2 pol;2100000002689;2,80;5,35;200;40;M;Vendida por metro
+MAN-CRI;Mangueira cristal 3/4 pol;2100000002696;3,50;6,70;100;20;M;Vendida por metro
+CAI-D;Caixa d'água polietileno 500 L;2100000002702;340,00;494,90;3;1;UN;
+BOI-SIM;Boia para caixa d'água 1/2 pol;2100000002719;11,00;23,90;25;5;UN;
+TIN-ABRA;Tinta acrílica fosca Branco neve 18 L;2100000002726;92,00;144,90;6;2;UN;
+TIN-AGEL;Tinta acrílica fosca Gelo 18 L;2100000002733;92,00;144,90;6;2;UN;
+TIN-AARE;Tinta acrílica fosca Areia 18 L;2100000002740;92,00;144,90;6;2;UN;
+TIN-ACON;Tinta acrílica fosca Concreto 18 L;2100000002757;92,00;144,90;6;2;UN;
+TIN-ES;Tinta esmalte sintético branco 3,6 L;2100000002764;88,00;139,90;6;2;UN;
+TIN-ESP;Tinta spray uso geral preto fosco 400 ml;2100000002771;14,00;28,90;40;8;UN;
+TIN-ESV;Tinta spray uso geral vermelho 400 ml;2100000002788;14,00;28,90;30;6;UN;
+SEL-ACR;Selador acrílico 18 L;2100000002795;118,00;174,90;4;1;UN;
+MAS-COR;Massa corrida 25 kg;2100000002801;58,00;92,90;6;2;UN;
+TIN-VER;Verniz marítimo 3,6 L;2100000002818;118,00;184,90;4;1;UN;
+SOL-TIN;Solvente (thinner) 5 L;2100000002825;8,50;16,90;100;20;L;Vendido por litro
+AGU-RAS;Aguarrás 900 ml;2100000002832;10,00;20,90;30;6;UN;
+PIN-23;Pincel cerdas 2 pol;2100000002849;5,50;13,90;50;10;UN;
+PIN-4;Pincel cerdas 4 pol;2100000002856;11,00;24,90;40;8;UN;
+ROL-23;Rolo de lã 23 cm com cabo;2100000002863;12,00;25,90;40;8;UN;
+ROL-ES;Rolo de espuma 9 cm;2100000002870;3,80;9,15;60;12;UN;
+FIT-CRE;Fita crepe 18 mm x 50 m;2100000002887;5,00;11,90;80;16;UN;
+FIT-DUP;Fita dupla face 19 mm x 20 m;2100000002894;9,50;19,90;40;8;UN;
+FIT-ADE;Fita adesiva transparente 48 mm x 50 m;2100000002900;3,80;9,15;80;16;UN;
+FIT-VED2;Fita veda-calha asfáltica 10 cm;2100000002917;24,00;45,90;12;3;UN;
+SIL-TRA;Silicone acético transparente 280 g;2100000002924;12,00;24,90;60;12;UN;
+SIL-MPU;Selante PU 40 400 g;2100000002931;28,00;53,90;20;4;UN;
+ESP-PU;Espuma expansiva de poliuretano 500 ml;2100000002948;24,00;45,90;25;5;UN;
+COL-EPX;Adesivo epóxi 2 componentes 24 g;2100000002955;9,00;19,90;40;8;UN;
+COL-SUP;Cola instantânea 20 g;2100000002962;5,50;13,90;80;16;UN;
+COL-MAD;Cola branca 1 kg;2100000002979;14,00;28,90;30;6;UN;
+COL-CON;Cola de contato 750 ml;2100000002986;26,00;49,90;20;4;UN;
+OLE-LUB;Óleo lubrificante desengripante 300 ml;2100000002993;11,00;23,90;60;12;UN;
+OLE-MAQ;Óleo para máquina costura/ferramenta 100 ml;2100000003006;5,00;12,90;40;8;UN;
+GRA-LIT;Graxa de lítio 500 g;2100000003013;19,00;38,90;20;4;UN;
+LIM-CRI;Limpa contato elétrico 300 ml;2100000003020;14,00;29,90;25;5;UN;
+CIM-50;Cimento CP II 50 kg;2100000003037;31,00;41,90;60;20;UN;
+ARG-AC2;Argamassa colante AC-II 20 kg;2100000003044;19,00;28,90;40;12;UN;
+REJ-CIN;Rejunte cinza 1 kg;2100000003051;3,90;8,60;60;12;UN;
+CAL-HID;Cal hidratada 20 kg;2100000003068;14,00;21,90;40;10;UN;
+ARE-LAV;Areia lavada média (saco 20 kg);2100000003075;7,00;12,90;60;15;UN;
+TES-PO;Tesoura de poda 8 pol;2100000003082;24,00;48,90;12;3;UN;
+REG-JAR;Regador plástico 10 L;2100000003099;13,00;27,90;15;3;UN;
+ASP-ESP;Aspersor de impacto 1/2 pol;2100000003105;11,00;24,90;20;4;UN;
+VAS-ESP;Vassoura de pelo 40 cm;2100000003112;9,00;19,90;30;6;UN;
+VAS-GAR;Vassoura de gari;2100000003129;13,00;27,90;20;4;UN;
+RODO-40;Rodo de borracha 40 cm;2100000003136;8,50;18,90;30;6;UN;
+BAL-20;Balde plástico 20 L;2100000003143;8,00;17,90;40;8;UN;
+SAC-LIX;Saco de lixo 100 L (pct 10);2100000003150;9,50;19,90;60;12;PCT;
+LON-LAV;Lona plástica preta 4 x 50 m;2100000003167;190,00;264,90;3;1;UN;
+LON-4X4;Lona plástica azul 4 x 4 m;2100000003174;32,00;60,90;15;3;UN;
+COR-SIS;Corda de sisal 10 mm;2100000003181;1,90;3,80;200;40;M;Vendida por metro
+COR-NYL;Corda de nylon trançada 8 mm;2100000003198;2,20;4,40;200;40;M;Vendida por metro
+ELA-TEN;Elástico tensor com ganchos 1 m;2100000003204;3,50;8,40;60;12;UN;
+CAI-FER;Caixa de ferramentas plástica 17 pol;2100000003211;31,00;58,90;12;3;UN;
+CAI-MET;Caixa de ferramentas metálica 3 gavetas;2100000003228;135,00;229,90;4;1;UN;
+ORG-GAV;Organizador plástico 12 divisórias;2100000003235;21,00;42,90;15;3;UN;
+LAN-LED;Lanterna LED recarregável;2100000003242;26,00;52,90;15;3;UN;
+LAN-CAB;Lanterna de cabeça LED;2100000003259;32,00;64,90;10;2;UN;
+CAD-ALA;Cadeado de segurança com cabo de aço 1,5 m;2100000003266;36,00;68,90;10;2;UN;
+SUP-TV;Suporte para TV articulado 14 a 55 pol;2100000003273;58,00;109,90;8;2;UN;
+PRA-MAO;Prateleira em L 30 cm branca (par);2100000003280;14,00;29,90;25;5;UN;
+GAN-ADE;Gancho adesivo removível (cartela 6);2100000003297;7,50;17,90;40;8;UN;

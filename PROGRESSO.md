@@ -552,5 +552,10 @@ Fechar tudo o que estava aberto na auditoria, pôr o cliente na venda e preparar
 - Backend: migração **V18**, `Perfil.temPoderDeGestao/abaixoDoGerente`, `UsuarioLogado.gestor`, `UsuarioService.exigirAlcance`, rotas no `SecurityConfig` (`/h2-console` segue só ADMIN). Frontend: perfil, menu, ações e tela de usuários (GERENTE só vê e age nos perfis abaixo dele).
 - Testes: `mvn test` 414, 0 falhas, 1 pulado; `npm test` 230; `npm run build` ok. Não rodado no PostgreSQL (`scripts/testes-postgres.sh`).
 
+### Catálogo de ferragens (2026-12-22)
+- `dados/catalogo-ferragem.csv`: 329 produtos (fixadores, ferramentas manuais e elétricas, maquinário, EPI, elétrica, hidráulica, tintas, jardim), com unidades UN, CX, PCT, KG, M e L, estoque inicial e mínimo. Códigos EAN-13 internos (prefixo 21, dígito verificador válido; a demo usa o prefixo 20). Preços e estoques são **de exemplo**: o cliente deve conferir antes de usar na loja.
+- Importar: tela Produtos → Importar planilha, ou `POST /api/produtos/importacao`. Teste: `CatalogoFerragemIntegrationTest`.
+- Verificado: `mvn test` 417, 0 falhas; importação real em dev (329 em 2,5 s, 0 erros) e venda de 10 unidades pelo código de barras com baixa do estoque.
+
 ## Próximo passo
 A etapa 8B e o fechamento da importação, CX e PCT já estão na `main`. Falta, com o cliente: decisões do relatório de implantação (seção 3), "Teste com operador" de `docs/demo-pdv.html`, impressora e leitor reais, instalação no servidor da loja e assinatura do checklist.
