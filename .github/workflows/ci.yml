@@ -23,7 +23,14 @@ jobs:
           distribution: temurin
           java-version: '25'
           cache: maven
-      - run: mvn -B -ntp test
+      - name: Executar com novas tentativas (o Maven Central às vezes responde 429)
+        run: |
+          for tentativa in 1 2 3; do
+            mvn -B -ntp test && exit 0
+            echo "Tentativa $tentativa falhou; aguardando antes de repetir..."
+            sleep $((tentativa * 30))
+          done
+          exit 1
 
   postgres:
     name: Backend no PostgreSQL (imagem da produção)
@@ -35,7 +42,14 @@ jobs:
           distribution: temurin
           java-version: '25'
           cache: maven
-      - run: bash scripts/testes-postgres.sh -B -ntp
+      - name: Executar com novas tentativas (o Maven Central às vezes responde 429)
+        run: |
+          for tentativa in 1 2 3; do
+            bash scripts/testes-postgres.sh -B -ntp && exit 0
+            echo "Tentativa $tentativa falhou; aguardando antes de repetir..."
+            sleep $((tentativa * 30))
+          done
+          exit 1
 
   frontend:
     name: Frontend (tipos, testes e build)
